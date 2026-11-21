@@ -268,259 +268,345 @@ int remMultOf3(int* arr, int size) {
 }
 
 int main() {
-    std::cout << "======СОЗДАНИЕ МАССИВА И ГЕНЕРАЦИЯ ДАННЫХ======" << '\n';
     const int size = 100;
     int array[size]{};
     int arrayCopy[size]{};
-
     randomNumberFillingArray(array, size);
-    std::cout << "Исходный массив:" << '\n';
-    printArray(array, size);
-    std::cout << '\n';
 
-    std::cout << "======РЕАЛИЗАЦИЯ СОРТИРОВОК======" << '\n';
-    std::copy(array, array + size, arrayCopy);
+    int choice;
+    do {
+        std::cout << "======МЕНЮ ПРОГРАММЫ======" << '\n';
+        std::cout << "1. Сгенерировать новый массив" << '\n';
+        std::cout << "2. Реализация сортировок" << '\n';
+        std::cout << "3. Поиск минимума и максимума" << '\n';
+        std::cout << "4. Среднее значения min/max и поиск совпадений" << '\n';
+        std::cout << "5. Подсчёт элементов меньше a и больше b" << '\n';
+        std::cout << "6. Бинарный поиск" << '\n';
+        std::cout << "7. Обмен элементов" << '\n';
+        std::cout << "8. Индивидуальное задание" << '\n';
+        std::cout << "0. Выход из программы" << '\n';
 
-    auto tBble1 = std::chrono::steady_clock::now();
-    bubbleSort(arrayCopy, size);
-    auto tBble2 = std::chrono::steady_clock::now();
-    auto nsBble = std::chrono::duration_cast<std::chrono::nanoseconds>(tBble2 - tBble1).count();
-
-    std::cout << "Время работы сортировки Bubble sort: " << nsBble << " ns\n";
-
-    std::cout << "Отсортированный массив:" << '\n';
-    printArray(arrayCopy, size);
-    std::cout << '\n';
-
-    std::copy(array, array + size, arrayCopy);
-
-    auto tIns1 = std::chrono::steady_clock::now();
-    insertionSort(arrayCopy, size);
-    auto tIns2 = std::chrono::steady_clock::now();
-    auto nsIns = std::chrono::duration_cast<std::chrono::nanoseconds>(tIns2 - tIns1).count();
-
-    std::cout << "Время работы сортировки Insertions sort: " << nsIns << " ns\n";
-
-    std::cout << "Отсортированный массив:" << '\n';
-    printArray(arrayCopy, size);
-
-    std::cout << '\n';
-
-    std::copy(array, array + size, arrayCopy);
-
-    auto tSel1 = std::chrono::steady_clock::now();
-    selectionSort(arrayCopy, size);
-    auto tSel2 = std::chrono::steady_clock::now();
-    auto nsSel = std::chrono::duration_cast<std::chrono::nanoseconds>(tSel2 - tSel1).count();
-
-    std::cout << "Время работы сортировки Selection sort: " << nsSel << " ns\n";
-
-    std::cout << "Отсортированный массив:" << '\n';
-    printArray(arrayCopy, size);
-
-    std::cout << '\n';
-
-    std::copy(array, array + size, arrayCopy);
-
-    auto tShak1 = std::chrono::steady_clock::now();
-    shakerSort(arrayCopy, size);
-    auto tShak2 = std::chrono::steady_clock::now();
-    auto nsShak = std::chrono::duration_cast<std::chrono::nanoseconds>(tShak2 - tShak1).count();
-
-    std::cout << "Время работы сортировки Shaker sort: " << nsShak << " ns\n";
-
-    std::cout << "Отсортированный массив:" << '\n';
-    printArray(arrayCopy, size);
-
-    std::cout << '\n';
-
-    std::copy(array, array + size, arrayCopy);
-    
-
-    auto tQuick1 = std::chrono::steady_clock::now();
-    quickSort(arrayCopy, 0, size - 1);
-    auto tQuick2 = std::chrono::steady_clock::now();
-    auto nsQuick = std::chrono::duration_cast<std::chrono::nanoseconds>(tQuick2 - tQuick1).count();
-
-    std::cout << "Время работы сортировки Quick sort: " << nsQuick << " ns\n";
-
-    std::cout << "Отсортированный массив:" << '\n';
-    printArray(arrayCopy, size);
-
-    std::cout << '\n';
-
-    std::cout << "======ПОИСК МИНИМУМА И МАКСИМУМА======" << '\n';
-
-    auto tMinMaxUns1 = std::chrono::steady_clock::now();
-    auto [minValueUns, maxValueUns] = minMaxSearch(array, size);
-    auto tMinMaxUns2 = std::chrono::steady_clock::now();
-    auto nsMinMaxUns = std::chrono::duration_cast<std::chrono::nanoseconds>(tMinMaxUns2 - tMinMaxUns1).count();
-
-    std::cout << "Исходный массив:" << '\n';
-    std::cout << "Минимальное значение: " << minValueUns << '\n';
-    std::cout << "Максимальное значение: " << maxValueUns << '\n';
-    std::cout << "Время работы поиска минимума и максимума в неотсортированном массиве: " << nsMinMaxUns << " ns\n";
-    std::cout << '\n';
-
-    auto tMinMaxSort1 = std::chrono::steady_clock::now();
-    int minValueSorted = arrayCopy[0];
-    int maxValueSorted = arrayCopy[size - 1];
-    auto tMinMaxSort2 = std::chrono::steady_clock::now();
-    auto nsMinMaxSort = std::chrono::duration_cast<std::chrono::nanoseconds>(tMinMaxSort2 - tMinMaxSort1).count();
-
-    std::cout << "Отсортированный массив:" << '\n';
-    std::cout << "Минимальное значение: " << minValueSorted << '\n';
-    std::cout << "Максимальное значение: " << maxValueSorted << '\n';
-    std::cout << "Время работы поиска минимума и максимума в отсортированном массиве: " << nsMinMaxSort << " ns\n";
-    std::cout << '\n';
-
-    std::cout << "======СРЕДНЕЕ ЗНАЧЕНИ MIN/MAX И ПОИСК СОВПАДЕНИЙ======" << '\n';
-    int arithmeticMeanMinMax = static_cast<int>(std::round((minValueSorted + maxValueSorted) / 2.0));
-    std::cout << "Среднее арифметическое минимального и максимального значения: " << arithmeticMeanMinMax << '\n';
-
-    std::cout << "Поиск индексов элементов и их количества для сортированного массива: " << '\n';
-    std::cout << "Поиск индексов, где элемент равен среднему арифмитическому минимального и максимального значения" << '\n';
-    auto tSearchEqualSort1 = std::chrono::steady_clock::now();
-    auto  [arrIndexSort, counterOfIndexSort] = searchEqualArithm(arrayCopy, size, arithmeticMeanMinMax);
-    auto tSearchEqualSort2 = std::chrono::steady_clock::now();
-    auto nsSearchEqualSort = std::chrono::duration_cast<std::chrono::nanoseconds>(tSearchEqualSort2 - tSearchEqualSort1).count();
-    printEqualIndArithm(arrIndexSort, counterOfIndexSort);
-    std::cout << "Время работы поиска для сортированного массива: " << nsSearchEqualSort << " ns" << '\n';
-    std::cout << '\n';
-
-    std::cout << "Поиск индексов элементов и их количества для несортированного массива: " << '\n';
-    std::cout << "Поиск индексов, где элемент равен среднему арифмитическому минимального и максимального значения" << '\n';
-    auto tSearchEqualUnsort1 = std::chrono::steady_clock::now();
-    auto  [arrIndex, counterOfIndex] = searchEqualArithm(array, size, arithmeticMeanMinMax);
-    auto tSearchEqualUnsort2 = std::chrono::steady_clock::now();
-    auto nsSearchEqualUnsort = std::chrono::duration_cast<std::chrono::nanoseconds>(tSearchEqualUnsort2 - tSearchEqualUnsort1).count();
-    printEqualIndArithm(arrIndex, counterOfIndex);
-    std::cout << "Время работы поиска для несортированного массива: " << nsSearchEqualUnsort << " ns" << '\n';
-    std::cout << '\n';
-
-    std::cout << "======ПОДСЧЁТ ЭЛЕМЕНТОВ МЕНЬШЕ a И БОЛЬШЕ b======\n";
-
-    int a, b;
-    std::cout << "Введите a и b: ";
-    if (!(std::cin >> a >> b)) {
-        std::cerr << "Ожидались два целых числа.\n";
-        return 1;
-    }
-
-    auto tCountBin1 = std::chrono::steady_clock::now();
-
-    int lessThanA = firstGreaterOrEqual(arrayCopy, size, a);
-    int greaterThanB = size - firstGreater(arrayCopy, size, b);
-
-    auto tCountBin2 = std::chrono::steady_clock::now();
-    auto nsCountBin = std::chrono::duration_cast<std::chrono::nanoseconds>(tCountBin2 - tCountBin1).count();
-
-    int linearLessThanA = 0;
-    int linearGreaterThanB = 0;
-
-    auto tCountLin1 = std::chrono::steady_clock::now();
-
-    for (int i = 0; i < size; ++i) {
-        if (arrayCopy[i] < a) {
-            ++linearLessThanA;
+        std::cout << "Введите номер реализации из меню программы: ";
+        if (!(std::cin >> choice)) {
+            std::cerr << "Ожидалось целое число" << '\n';
+            return 0;
         }
-        if (arrayCopy[i] > b) {
-            ++linearGreaterThanB;
+
+        switch (choice) {
+        case 1: {
+            std::cout << "======СОЗДАНИЕ МАССИВА И ГЕНЕРАЦИЯ ДАННЫХ======" << '\n';
+            randomNumberFillingArray(array, size);
+            std::cout << "Исходный массив:" << '\n';
+            printArray(array, size);
+            std::cout << '\n';
+
+            break;
         }
-    }
+        case 2: {
+            std::cout << "======РЕАЛИЗАЦИЯ СОРТИРОВОК======" << '\n';
+            std::copy(array, array + size, arrayCopy);
 
-    auto tCountLin2 = std::chrono::steady_clock::now();
-    auto nsCountLin = std::chrono::duration_cast<std::chrono::nanoseconds>(tCountLin2 - tCountLin1).count();
+            auto tBble1 = std::chrono::steady_clock::now();
+            bubbleSort(arrayCopy, size);
+            auto tBble2 = std::chrono::steady_clock::now();
+            auto nsBble = std::chrono::duration_cast<std::chrono::nanoseconds>(tBble2 - tBble1).count();
 
-    std::cout << "Количество элементов меньше " << a << ": " << lessThanA << '\n';
-    std::cout << "Количество элементов больше " << b << ": " << greaterThanB << '\n';
+            std::cout << "Время работы сортировки Bubble sort: " << nsBble << " ns\n";
 
-    std::cout << "Бинарный подсчёт: " << nsCountBin << " нс\n";
-    std::cout << "Линейный подсчёт: " << nsCountLin << " нс\n";
+            std::cout << "Отсортированный массив:" << '\n';
+            printArray(arrayCopy, size);
+            std::cout << '\n';
 
-    if (lessThanA != linearLessThanA || greaterThanB != linearGreaterThanB) {
-        std::cerr << "Результаты бинарного и линейного подсчёта различаются.\n";
-    }
+            std::copy(array, array + size, arrayCopy);
 
-    std::cout << '\n';
-    std::cout << "======БИНАРНЫЙ ПОИСК======" << '\n';
+            auto tIns1 = std::chrono::steady_clock::now();
+            insertionSort(arrayCopy, size);
+            auto tIns2 = std::chrono::steady_clock::now();
+            auto nsIns = std::chrono::duration_cast<std::chrono::nanoseconds>(tIns2 - tIns1).count();
 
-    int target;
-    std::cout << "Введите число, наличие которого нужно проверить в отсортированном массиве: ";
-    if (!(std::cin >> target)) {
-        std::cerr << "Ожидалось целое число.\n";
-        return 1;
-    }
+            std::cout << "Время работы сортировки Insertions sort: " << nsIns << " ns\n";
 
-    const int runs = 1000;
-    int binaryIndex = -1;
-    int linearIndex = -1;
+            std::cout << "Отсортированный массив:" << '\n';
+            printArray(arrayCopy, size);
 
-    auto tIndBin1 = std::chrono::steady_clock::now();
+            std::cout << '\n';
 
-    for (int i = 0; i < runs; ++i) {
-        binaryIndex = binarySearch(arrayCopy, size, target);
-    }
+            std::copy(array, array + size, arrayCopy);
 
-    auto tIndBin2 = std::chrono::steady_clock::now();
-    auto nsIndBin = std::chrono::duration_cast<std::chrono::nanoseconds>(tIndBin2 - tIndBin1).count();
+            auto tSel1 = std::chrono::steady_clock::now();
+            selectionSort(arrayCopy, size);
+            auto tSel2 = std::chrono::steady_clock::now();
+            auto nsSel = std::chrono::duration_cast<std::chrono::nanoseconds>(tSel2 - tSel1).count();
 
-    std::cout << "Бинарный поиск. Индекс: " << binaryIndex << '\n';
-    std::cout << "Среднее время: " << static_cast<double>(nsIndBin) / runs << " ns\n";
+            std::cout << "Время работы сортировки Selection sort: " << nsSel << " ns\n";
 
-    auto tIndLin1 = std::chrono::steady_clock::now();
+            std::cout << "Отсортированный массив:" << '\n';
+            printArray(arrayCopy, size);
 
-    for (int i = 0; i < runs; ++i) {
-        linearIndex = linearSearch(arrayCopy, size, target);
-    }
+            std::cout << '\n';
 
-    auto tIndLin2 = std::chrono::steady_clock::now();
-    auto nsIndLin1 = std::chrono::duration_cast<std::chrono::nanoseconds>(tIndLin2 - tIndLin1).count();
+            std::copy(array, array + size, arrayCopy);
 
-    std::cout << "Линейный поиск. Индекс: " << linearIndex << '\n';
-    std::cout << "Среднее время: " << static_cast<double>(nsIndLin1) / runs << " ns\n";
-    std::cout << '\n';
+            auto tShak1 = std::chrono::steady_clock::now();
+            shakerSort(arrayCopy, size);
+            auto tShak2 = std::chrono::steady_clock::now();
+            auto nsShak = std::chrono::duration_cast<std::chrono::nanoseconds>(tShak2 - tShak1).count();
 
-    std::cout << "======ОБМЕН ЭЛЕМЕНТОВ======" << '\n';
+            std::cout << "Время работы сортировки Shaker sort: " << nsShak << " ns\n";
 
-    int ind1, ind2;
-    std::cout << "Введите два индекса: ";
-    if(!(std::cin >> ind1 >> ind2)) {
-        std::cerr << "Ожидалось два целых числа" << '\n';
-        return 1;
-    }
+            std::cout << "Отсортированный массив:" << '\n';
+            printArray(arrayCopy, size);
 
-    if (ind1 < 0 || ind1 >= size || ind2 < 0 || ind2 >= size) {
-        std::cerr << "Индексы должны быть от 0 до " << size - 1 << ".\n";
-        return 1;
-    }
+            std::cout << '\n';
 
-    std::copy(array, array + size, arrayCopy);
+            std::copy(array, array + size, arrayCopy);
+            
 
-    std::cout << "Обмен элементами, который выполнится 100 000 раз: " << '\n';
+            auto tQuick1 = std::chrono::steady_clock::now();
+            quickSort(arrayCopy, 0, size - 1);
+            auto tQuick2 = std::chrono::steady_clock::now();
+            auto nsQuick = std::chrono::duration_cast<std::chrono::nanoseconds>(tQuick2 - tQuick1).count();
 
-    auto tExcEl1 = std::chrono::steady_clock::now();
-    for (int i = 0; i < 100000; ++i) {
-        exchangeElInd(arrayCopy, ind1, ind2);
-    }
-    auto tExcEl2 = std::chrono::steady_clock::now();
-    auto nsExcEl = std::chrono::duration_cast<std::chrono::nanoseconds>(tExcEl2 - tExcEl1).count();
+            std::cout << "Время работы сортировки Quick sort: " << nsQuick << " ns\n";
 
-    std::cout << "Время обмена элементов массива: " << static_cast<double>(nsExcEl) / 100000 << " ns" << '\n';
-    std::cout << '\n';
+            std::cout << "Отсортированный массив:" << '\n';
+            printArray(arrayCopy, size);
 
-    std::cout << "======ИНДИВИДУАЛЬНОЕ ЗАДАНИЕ======" << '\n';
-    std::copy(array, array + size, arrayCopy);
+            std::cout << '\n';
 
-    std::cout << "До удаления: " << '\n';
-    printArray(arrayCopy, size);
-    std::cout << '\n';
+            break;
+        }
 
-    std::cout << "После удаления: " << '\n';
-    int numOfSub = remMultOf3(arrayCopy, size);
-    printArray(arrayCopy, size);
-    std::cout << '\n';
-    std::cout << "Количество замен: " << numOfSub << '\n';
+        case 3: {
+            std::cout << "======ПОИСК МИНИМУМА И МАКСИМУМА======" << '\n';
+
+            auto tMinMaxUns1 = std::chrono::steady_clock::now();
+            auto [minValueUns, maxValueUns] = minMaxSearch(array, size);
+            auto tMinMaxUns2 = std::chrono::steady_clock::now();
+            auto nsMinMaxUns = std::chrono::duration_cast<std::chrono::nanoseconds>(tMinMaxUns2 - tMinMaxUns1).count();
+
+            std::cout << "Исходный массив:" << '\n';
+            std::cout << "Минимальное значение: " << minValueUns << '\n';
+            std::cout << "Максимальное значение: " << maxValueUns << '\n';
+            std::cout << "Время работы поиска минимума и максимума в неотсортированном массиве: " << nsMinMaxUns << " ns\n";
+            std::cout << '\n';
+
+            auto tMinMaxSort1 = std::chrono::steady_clock::now();
+            int minValueSorted = arrayCopy[0];
+            int maxValueSorted = arrayCopy[size - 1];
+            auto tMinMaxSort2 = std::chrono::steady_clock::now();
+            auto nsMinMaxSort = std::chrono::duration_cast<std::chrono::nanoseconds>(tMinMaxSort2 - tMinMaxSort1).count();
+
+            std::cout << "Отсортированный массив:" << '\n';
+            std::cout << "Минимальное значение: " << minValueSorted << '\n';
+            std::cout << "Максимальное значение: " << maxValueSorted << '\n';
+            std::cout << "Время работы поиска минимума и максимума в отсортированном массиве: " << nsMinMaxSort << " ns\n";
+            std::cout << '\n';
+
+            break;
+        }
+
+        case 4: {
+            std::cout << "======СРЕДНЕЕ ЗНАЧЕНИЕ MIN/MAX И ПОИСК СОВПАДЕНИЙ======" << '\n';
+
+            std::copy(array, array + size, arrayCopy);
+            quickSort(arrayCopy, 0, size - 1);
+            
+            int minValueSorted = arrayCopy[0];
+            int maxValueSorted = arrayCopy[size - 1];
+
+            int arithmeticMeanMinMax = static_cast<int>(std::round((minValueSorted + maxValueSorted) / 2.0));
+            std::cout << "Среднее арифметическое минимального и максимального значения: " << arithmeticMeanMinMax << '\n';
+
+            std::cout << "Поиск индексов элементов и их количества для сортированного массива: " << '\n';
+            std::cout << "Поиск индексов, где элемент равен среднему арифмитическому минимального и максимального значения" << '\n';
+            auto tSearchEqualSort1 = std::chrono::steady_clock::now();
+            auto  [arrIndexSort, counterOfIndexSort] = searchEqualArithm(arrayCopy, size, arithmeticMeanMinMax);
+            auto tSearchEqualSort2 = std::chrono::steady_clock::now();
+            auto nsSearchEqualSort = std::chrono::duration_cast<std::chrono::nanoseconds>(tSearchEqualSort2 - tSearchEqualSort1).count();
+            printEqualIndArithm(arrIndexSort, counterOfIndexSort);
+            std::cout << "Время работы поиска для сортированного массива: " << nsSearchEqualSort << " ns" << '\n';
+            std::cout << '\n';
+
+            std::cout << "Поиск индексов элементов и их количества для несортированного массива: " << '\n';
+            std::cout << "Поиск индексов, где элемент равен среднему арифмитическому минимального и максимального значения" << '\n';
+            auto tSearchEqualUnsort1 = std::chrono::steady_clock::now();
+            auto  [arrIndex, counterOfIndex] = searchEqualArithm(array, size, arithmeticMeanMinMax);
+            auto tSearchEqualUnsort2 = std::chrono::steady_clock::now();
+            auto nsSearchEqualUnsort = std::chrono::duration_cast<std::chrono::nanoseconds>(tSearchEqualUnsort2 - tSearchEqualUnsort1).count();
+            printEqualIndArithm(arrIndex, counterOfIndex);
+            std::cout << "Время работы поиска для несортированного массива: " << nsSearchEqualUnsort << " ns" << '\n';
+            std::cout << '\n';
+        
+            break;
+        }
+
+        case 5: {
+            std::cout << "======ПОДСЧЁТ ЭЛЕМЕНТОВ МЕНЬШЕ a И БОЛЬШЕ b======\n";
+
+            int a, b;
+            std::cout << "Введите a и b: ";
+            if (!(std::cin >> a >> b)) {
+                std::cerr << "Ожидались два целых числа.\n";
+                return 1;
+            }
+
+            auto tCountBin1 = std::chrono::steady_clock::now();
+
+            int lessThanA = firstGreaterOrEqual(arrayCopy, size, a);
+            int greaterThanB = size - firstGreater(arrayCopy, size, b);
+
+            auto tCountBin2 = std::chrono::steady_clock::now();
+            auto nsCountBin = std::chrono::duration_cast<std::chrono::nanoseconds>(tCountBin2 - tCountBin1).count();
+
+            int linearLessThanA = 0;
+            int linearGreaterThanB = 0;
+
+            auto tCountLin1 = std::chrono::steady_clock::now();
+
+            for (int i = 0; i < size; ++i) {
+                if (arrayCopy[i] < a) {
+                    ++linearLessThanA;
+                }
+                if (arrayCopy[i] > b) {
+                    ++linearGreaterThanB;
+                }
+            }
+
+            auto tCountLin2 = std::chrono::steady_clock::now();
+            auto nsCountLin = std::chrono::duration_cast<std::chrono::nanoseconds>(tCountLin2 - tCountLin1).count();
+
+            std::cout << "Количество элементов меньше " << a << ": " << lessThanA << '\n';
+            std::cout << "Количество элементов больше " << b << ": " << greaterThanB << '\n';
+
+            std::cout << "Бинарный подсчёт: " << nsCountBin << " нс\n";
+            std::cout << "Линейный подсчёт: " << nsCountLin << " нс\n";
+
+            if (lessThanA != linearLessThanA || greaterThanB != linearGreaterThanB) {
+                std::cerr << "Результаты бинарного и линейного подсчёта различаются.\n";
+            }
+
+            std::cout << '\n';
+
+            break;
+        }
+        case 6: {
+            std::cout << "======БИНАРНЫЙ ПОИСК======" << '\n';
+
+            int target;
+            std::cout << "Введите число, наличие которого нужно проверить в отсортированном массиве: ";
+            if (!(std::cin >> target)) {
+                std::cerr << "Ожидалось целое число.\n";
+                return 1;
+            }
+
+            const int runs = 1000;
+            int binaryIndex = -1;
+            int linearIndex = -1;
+
+            auto tIndBin1 = std::chrono::steady_clock::now();
+
+            for (int i = 0; i < runs; ++i) {
+                binaryIndex = binarySearch(arrayCopy, size, target);
+            }
+
+            auto tIndBin2 = std::chrono::steady_clock::now();
+            auto nsIndBin = std::chrono::duration_cast<std::chrono::nanoseconds>(tIndBin2 - tIndBin1).count();
+
+            std::cout << "Бинарный поиск. Индекс: " << binaryIndex << '\n';
+            std::cout << "Среднее время: " << static_cast<double>(nsIndBin) / runs << " ns\n";
+
+            auto tIndLin1 = std::chrono::steady_clock::now();
+
+            for (int i = 0; i < runs; ++i) {
+                linearIndex = linearSearch(arrayCopy, size, target);
+            }
+
+            auto tIndLin2 = std::chrono::steady_clock::now();
+            auto nsIndLin1 = std::chrono::duration_cast<std::chrono::nanoseconds>(tIndLin2 - tIndLin1).count();
+
+            std::cout << "Линейный поиск. Индекс: " << linearIndex << '\n';
+            std::cout << "Среднее время: " << static_cast<double>(nsIndLin1) / runs << " ns\n";
+            std::cout << '\n';
+
+            break;
+        }
+        case 7: {
+            std::cout << "======ОБМЕН ЭЛЕМЕНТОВ======" << '\n';
+
+            int ind1, ind2;
+            std::cout << "Введите два индекса: ";
+            if(!(std::cin >> ind1 >> ind2)) {
+                std::cerr << "Ожидалось два целых числа" << '\n';
+                return 1;
+            }
+
+            if (ind1 < 0 || ind1 >= size || ind2 < 0 || ind2 >= size) {
+                std::cerr << "Индексы должны быть от 0 до " << size - 1 << ".\n";
+                return 1;
+            }
+
+            std::copy(array, array + size, arrayCopy);
+
+            std::cout << "Обмен элементами, который выполнится 100 000 раз: " << '\n';
+
+            auto tExcEl1 = std::chrono::steady_clock::now();
+            for (int i = 0; i < 100000; ++i) {
+                exchangeElInd(arrayCopy, ind1, ind2);
+            }
+            auto tExcEl2 = std::chrono::steady_clock::now();
+            auto nsExcEl = std::chrono::duration_cast<std::chrono::nanoseconds>(tExcEl2 - tExcEl1).count();
+
+            std::cout << "Время обмена элементов массива: " << static_cast<double>(nsExcEl) / 100000 << " ns" << '\n';
+            std::cout << '\n';
+
+            break;
+        }
+        case 8: {
+            std::cout << "======ИНДИВИДУАЛЬНОЕ ЗАДАНИЕ======" << '\n';
+            const int capacity = 100;
+            int values[capacity];
+            int length;
+
+            std::cout << "Введите размер массива от 1 до 100: ";
+            if (!(std::cin >> length)) {
+                std::cerr << "Ожидалось целое число" << '\n';
+                return 1;
+            }
+
+            if (length < 1 || length > capacity) {
+                std::cerr << "Размер должен быть от 1 до 100" << '\n';
+            }
+
+            std::cout << "Количество элементов для ввода: " << length << '\n';
+
+            for (int i = 0; i < length; ++i) {
+                std::cout << "Введите элемент массива: ";
+                if (!(std::cin >> values[i])) {
+                    std::cerr << "Ожидалось целое число" << '\n';
+                    return 1;
+                }
+            }
+
+            std::cout << "Исходный массив:" << '\n';
+            printArray(values, length);
+            const int replacements = remMultOf3(values, length);
+            std::cout << "Преобразованный массив:" << '\n';
+            printArray(values, length);
+            std::cout << "Количество замен: " << replacements << '\n';
+
+            break;
+        }
+
+        case 0: {
+            break;
+        }
+        
+        default: {
+            std::cout << "Такого пункта в меню нет." << '\n';
+        }
+        }
+    } while (choice != 0);
 
     return 0;
 }
