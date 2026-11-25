@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <utility>
 #include <cmath>
-
+#include <functional>
 
 void randomNumberFillingArray(int* array, int size) {
     std::mt19937 gen(std::random_device{}());
@@ -302,6 +302,7 @@ int main() {
 
             break;
         }
+        
         case 2: {
             std::cout << "======РЕАЛИЗАЦИЯ СОРТИРОВОК======" << '\n';
             std::copy(array, array + size, arrayCopy);
@@ -391,6 +392,9 @@ int main() {
             std::cout << "Время работы поиска минимума и максимума в неотсортированном массиве: " << nsMinMaxUns << " ns\n";
             std::cout << '\n';
 
+            std::copy(array, array + size, arrayCopy);
+            quickSort(arrayCopy, 0, size - 1);
+
             auto tMinMaxSort1 = std::chrono::steady_clock::now();
             int minValueSorted = arrayCopy[0];
             int maxValueSorted = arrayCopy[size - 1];
@@ -451,6 +455,9 @@ int main() {
                 return 1;
             }
 
+            std::copy(array, array + size, arrayCopy);
+            quickSort(arrayCopy, 0, size - 1);
+
             auto tCountBin1 = std::chrono::steady_clock::now();
 
             int lessThanA = firstGreaterOrEqual(arrayCopy, size, a);
@@ -504,6 +511,9 @@ int main() {
             int binaryIndex = -1;
             int linearIndex = -1;
 
+            std::copy(array, array + size, arrayCopy);
+            quickSort(arrayCopy, 0, size - 1);
+
             auto tIndBin1 = std::chrono::steady_clock::now();
 
             for (int i = 0; i < runs; ++i) {
@@ -543,7 +553,7 @@ int main() {
 
             if (ind1 < 0 || ind1 >= size || ind2 < 0 || ind2 >= size) {
                 std::cerr << "Индексы должны быть от 0 до " << size - 1 << ".\n";
-                return 1;
+                break;
             }
 
             std::copy(array, array + size, arrayCopy);
@@ -554,8 +564,14 @@ int main() {
             for (int i = 0; i < 100000; ++i) {
                 exchangeElInd(arrayCopy, ind1, ind2);
             }
+
             auto tExcEl2 = std::chrono::steady_clock::now();
             auto nsExcEl = std::chrono::duration_cast<std::chrono::nanoseconds>(tExcEl2 - tExcEl1).count();
+
+            exchangeElInd(arrayCopy, ind1, ind2);
+
+            std::cout << "Массив после обмена: " << '\n';
+            printArray(arrayCopy, size);
 
             std::cout << "Время обмена элементов массива: " << static_cast<double>(nsExcEl) / 100000 << " ns" << '\n';
             std::cout << '\n';
@@ -571,11 +587,12 @@ int main() {
             std::cout << "Введите размер массива от 1 до 100: ";
             if (!(std::cin >> length)) {
                 std::cerr << "Ожидалось целое число" << '\n';
-                return 1;
+                break;
             }
 
             if (length < 1 || length > capacity) {
-                std::cerr << "Размер должен быть от 1 до 100" << '\n';
+                std::cerr << "Размер должен быть от 1 до " << capacity << '\n';
+                break;
             }
 
             std::cout << "Количество элементов для ввода: " << length << '\n';
@@ -583,7 +600,7 @@ int main() {
             for (int i = 0; i < length; ++i) {
                 std::cout << "Введите элемент массива: ";
                 if (!(std::cin >> values[i])) {
-                    std::cerr << "Ожидалось целое число" << '\n';
+                    std::cerr << "Ожидалось целое число.\n";
                     return 1;
                 }
             }
